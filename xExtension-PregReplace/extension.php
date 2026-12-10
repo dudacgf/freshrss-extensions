@@ -1,20 +1,34 @@
 <?php
 
-require __DIR__ . '/vendor/autoload.php';
-
-use VStelmakh\UrlHighlight\UrlHighlight;
-
-class ClickableLinkExtension extends Minz_Extension
+class PregReplaceExtension extends Minz_Extension
 {
-    public function init()
+    #[\Override]
+    public function init(): void
     {
-        $this->registerHook('entry_before_display', array($this, 'makeClickableLinks'));
+	parent::init();
+
+        $this->registerHook(Minz_HookType::EntryBeforeDisplay, array($this, 'makePregReplace'));
     }
 
-    function makeClickableLinks($entry)
+    public function handleConfigureAction(): void {
+        $this->registerTranslates();
+
+        if (Minz_Request::isPost()) {
+            $patterns = Minz_Request::paramString('patterns', '');
+            $patList = array_values(array_filter(array_map('trim', explode("\n", $patterns))));
+            $replaces = Minz_Request::paramString('replaces', '');
+            $repList = array_values(array_filter(array_map('trim', explode("\n", $replaces))));
+            $this->setUserConfigurationValue('pr_patterns', $patList);
+            $this->setUserConfigurationValue('pr_replaces', $repList);
+        }
+
+        $this->patterns = $this->getUserConfigurationArray('pr_patterns', []);
+        $this->replaces = $this->getUserConfigurationArray('pr_replaces', []);
+    }
+
+    function makePregReplace($entry)
     {
-        $converter = new UrlHighlight();
-        $content = $converter->highlightUrls($entry->content());
+        $content = preg_replace(array('/ministro/', '/Flávio/', '/Bolsonaro/'), array('secretário', 'Flévio', 'Bolorilo'), $entry->content());
         $entry->_content($content);
         return $entry;
     }

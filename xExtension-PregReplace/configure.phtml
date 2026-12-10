@@ -1,21 +1,20 @@
-<form method="post" action="<?= _url('extension', 'configure', 'e', urlencode($this->getName())) ?>">
+<form method="post" action="<?= _url('extension', 'configure', 'e', urlencode($this->getName())) ?>" data-auto-leave-validation="1">
     <input type="hidden" name="_csrf" value="<?= FreshRSS_Auth::csrfToken() ?>">
 
     <div class="form-group">
-        <label for="repos">Extension repositories</label>
+        <label for="patterns">Patterns to search (regex)</label>
         <p class="help">
-            One GitHub repository URL per line. Extensions from these repos will appear on the Extensions page.
+            One regex pattern per line
         </p>
+        <textarea id="patterns" name="patterns" rows="4" cols="60" placeholder="/pat(\.*)\d\d+/"><?= htmlspecialchars($this->patterns) ?></textarea>
+    </div>
+
+    <div class="form-group">
+        <label for="replaces">Strings to replace (regex)</label>
         <p class="help">
-            To track a branch instead of the default, add <code>/tree/&lt;branch&gt;</code> — the URL GitHub
-            shows when you switch branches, so you can paste it straight in. The same repository can be listed
-            more than once on different branches; each gets its own section, labelled with the branch.
+            One String per line. Each string corresponds to a pattern above
         </p>
-        <p class="help">
-            <code>https://github.com/user/repo</code><br>
-            <code>https://github.com/user/repo/tree/develop</code>
-        </p>
-        <textarea id="repos" name="repos" rows="4" cols="60" placeholder="https://github.com/user/repo"><?= htmlspecialchars(implode("\n", $this->getUserConfigurationValue('repos') ?: [])) ?></textarea>
+        <textarea id="replaces" name="replaces" rows="4" cols="60" placeholder="\1"><?= htmlspecialchars($this->replaces) ?></textarea>
     </div>
 
     <div class="form-group form-actions">

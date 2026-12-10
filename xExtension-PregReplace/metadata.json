@@ -1,0 +1,8 @@
+{
+	"name": "Preg Replace",
+	"author": "dudacgf",
+	"description": "Replace regex patterns in entry contents",
+	"version": "0.0.1",
+	"entrypoint": "PregReplace",
+	"type": "user"
+}
