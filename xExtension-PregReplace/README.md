@@ -1,7 +1,7 @@
-# FreshRSS Clickable Links extension
+# FreshRSS PregReplace extension
 
-A FreshRSS extension that replaces non-clickable plain text URLs found in articles with clickable HTML links.
+A FreshRSS extension that replaces regex patterns in the content of an feed entry
 
 ## Installation
 
-Upload the *xExtension-ClickableLinks* folder to the *./extensions/* directory and enable it from the FreshRSS extension panel.
+Upload the *xExtension-PregReplace* folder to the *./extensions/* directory and enable it from the FreshRSS extension panel
